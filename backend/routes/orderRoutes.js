@@ -1,0 +1,16 @@
+const express = require('express');
+const router = express.Router();
+const {
+  addOrderItems,
+  verifyPayment,
+  getOrders,
+  getOrderById,
+  updateOrderToDelivered
+} = require('../controllers/orderController');
+
+router.route('/').post(addOrderItems).get(getOrders);
+router.route('/verify').post(verifyPayment);
+router.route('/:id').get(getOrderById);
+router.route('/:id/deliver').put(updateOrderToDelivered);
+
+module.exports = router;
